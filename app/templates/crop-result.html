@@ -1,0 +1,42 @@
+{% extends 'layout.html' %} {% block body %}
+
+<section
+  style="
+    background: linear-gradient(135deg, #2a5298, #1e3c72);
+    padding: 70px 0;
+    text-align: center;
+  "
+>
+  <h2 style="font-weight: bold; color: black">Prediction Result 🌾</h2>
+</section>
+
+<section style="background: #f4f7fb; padding: 80px 0">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        ```
+        <div
+          style="
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+          "
+        >
+          <h3 style="font-weight: bold; color: black">Recommended Crop</h3>
+
+          <h1 style="color: #2a5298; font-weight: bold">{{ prediction }}</h1>
+
+          <div style="margin-top: 30px">
+            <a href="{{ url_for('crop_recommend') }}" class="btn btn-primary"
+              >Try Again</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  ```
+</section>
+
+{% endblock %}

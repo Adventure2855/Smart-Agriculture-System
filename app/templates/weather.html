@@ -1,0 +1,59 @@
+{% extends 'layout.html' %} {% block body %}
+
+<section
+  style="
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    padding: 70px 0;
+    text-align: center;
+  "
+>
+  <h2 style="font-weight: bold; color: black">Weather Forecast 🌦️</h2>
+</section>
+
+<!-- IMAGE -->
+<div style="text-align: center; margin-top: 30px">
+  <img
+    src="{{ url_for('static', filename='images/s1.jpg') }}"
+    style="
+      width: 300px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    "
+  />
+</div>
+
+<section style="background: #f4f7fb; padding: 60px 0">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div
+          style="
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+          "
+        >
+          <h4 style="font-weight: bold; color: black">Enter City Name</h4>
+
+          <form method="POST" action="{{ url_for('weather_result') }}">
+            <input
+              type="text"
+              name="city"
+              class="form-control mb-3"
+              placeholder="e.g. Bhubaneswar"
+              required
+            />
+
+            <button class="btn btn-primary" style="border-radius: 25px">
+              Get Forecast
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

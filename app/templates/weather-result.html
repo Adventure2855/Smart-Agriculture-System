@@ -1,0 +1,59 @@
+{% extends 'layout.html' %} {% block body %}
+
+<!-- HERO -->
+
+<section
+  style="
+    background: linear-gradient(135deg, #2a5298, #1e3c72);
+    padding: 70px 0;
+    text-align: center;
+  "
+>
+  <h2 style="font-weight: bold; color: black">
+    Weather Forecast for {{ city }}
+  </h2>
+</section>
+
+<!-- FORECAST -->
+
+<section style="background: #f4f7fb; padding: 60px 0">
+  <div class="container">
+    ```
+    <div class="row">
+      {% if forecast %} {% for item in forecast %}
+      <div class="col-md-4">
+        <div
+          style="
+            background: white;
+            padding: 20px;
+            margin: 10px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+          "
+        >
+          <h5 style="font-weight: bold; color: black">{{ item.time }}</h5>
+
+          <p style="font-size: 18px">🌡 {{ item.temp }} °C</p>
+          <p>💧 Humidity: {{ item.humidity }}%</p>
+          <p>🌥 {{ item.weather }}</p>
+        </div>
+      </div>
+      {% endfor %} {% else %}
+      <div class="col-12 text-center">
+        <h4 style="color: red">Unable to fetch weather data</h4>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- BACK BUTTON -->
+    <div class="text-center mt-4">
+      <a href="{{ url_for('weather_page') }}" class="btn btn-primary">
+        Check Another City
+      </a>
+    </div>
+    ```
+  </div>
+</section>
+
+{% endblock %}

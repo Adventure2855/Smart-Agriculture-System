@@ -1,0 +1,64 @@
+{% extends 'layout.html' %} {% block body %}
+
+<section
+  style="
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    padding: 70px 0;
+    text-align: center;
+  "
+>
+  <h2 style="font-weight: bold; color: black">AI Disease Detection 🌿</h2>
+</section>
+
+<section style="background: #f4f7fb; padding: 60px 0">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        ```
+        <div
+          style="
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+          "
+        >
+          <h4 style="font-weight: bold; color: black">Upload Crop Image</h4>
+
+          <form method="post" enctype="multipart/form-data">
+            <input
+              type="file"
+              name="file"
+              class="form-control mb-3"
+              onchange="preview_image(event)"
+              required
+            />
+
+            <img
+              id="output-image"
+              class="img-fluid rounded"
+              style="max-height: 250px"
+            />
+
+            <button class="btn btn-primary mt-3" type="submit">
+              Detect Disease
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+    ```
+  </div>
+</section>
+
+<script>
+  function preview_image(event) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      document.getElementById("output-image").src = reader.result;
+    };
+    reader.readAsDataURL(event.target.files[0]);
+  }
+</script>
+
+{% endblock %}

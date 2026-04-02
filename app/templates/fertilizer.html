@@ -1,0 +1,60 @@
+{% extends 'layout.html' %} {% block body %}
+
+<section
+  style="
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    padding: 70px 0;
+    text-align: center;
+  "
+>
+  <h2 style="font-weight: bold; color: black">Fertilizer Recommendation 🧪</h2>
+</section>
+
+<section style="background: #f4f7fb; padding: 60px 0">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        ```
+        <div style="background: white; padding: 35px; border-radius: 15px">
+          <h4 style="font-weight: bold; color: black">Soil Nutrients</h4>
+
+          <form method="POST" action="{{ url_for('fert_recommend') }}">
+            <input
+              type="number"
+              name="nitrogen"
+              class="form-control mb-2"
+              placeholder="Nitrogen"
+              required
+            />
+            <input
+              type="number"
+              name="phosphorous"
+              class="form-control mb-2"
+              placeholder="Phosphorous"
+              required
+            />
+            <input
+              type="number"
+              name="pottasium"
+              class="form-control mb-2"
+              placeholder="Potassium"
+              required
+            />
+
+            <select name="cropname" class="form-control mb-3" required>
+              <option selected disabled>Select crop</option>
+              <option>rice</option>
+              <option>maize</option>
+              <option>banana</option>
+            </select>
+
+            <button class="btn btn-primary">Get Recommendation</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    ```
+  </div>
+</section>
+
+{% endblock %}

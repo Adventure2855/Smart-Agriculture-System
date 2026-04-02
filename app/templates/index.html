@@ -1,0 +1,205 @@
+{% extends 'layout.html' %} {% block body %}
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="container text-center">
+    <h1 class="main-title">फसल 🌱</h1>
+
+    <p class="subtitle">
+      <b>Smart AI-based decisions</b> for modern agriculture
+    </p>
+
+    <!-- FEATURE DESCRIPTIONS -->
+    <div class="features">
+      <p>
+        <b>🌾 Crop Recommendation:</b> Get the most suitable crops based on soil
+        nutrients, weather, and environmental conditions.
+      </p>
+
+      <p>
+        <b>🧪 Fertilizer Optimization:</b> Receive precise fertilizer
+        suggestions to improve yield and reduce unnecessary costs.
+      </p>
+
+      <p>
+        <b>🌿 Disease Detection:</b> Upload crop images and detect diseases
+        instantly using AI-powered analysis.
+      </p>
+
+      <p>
+        <b>🌦 Weather Forecast:</b> Access real-time weather updates and future
+        forecasts for better farming decisions.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="services">
+  <div class="container">
+    <h3 class="text-center mb-5">Our Smart Services</h3>
+
+    <div class="row align-items-stretch">
+      <!-- CROP -->
+      <div class="col-lg-3 col-md-6 mb-4">
+        <a href="{{ url_for('crop_recommend') }}" class="card-link">
+          <div class="service-card">
+            <img src="{{ url_for('static', filename='images/s3.jpg') }}" />
+            <div class="card-content">
+              <h4>🌾 Crop Prediction</h4>
+              <p>AI-based crop suggestions using soil & climate.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- FERTILIZER -->
+      <div class="col-lg-3 col-md-6 mb-4">
+        <a href="{{ url_for('fertilizer_recommendation') }}" class="card-link">
+          <div class="service-card">
+            <img src="{{ url_for('static', filename='images/s2.jpg') }}" />
+            <div class="card-content">
+              <h4>🧪 Fertilizer Guidance</h4>
+              <p>Optimize nutrients with smart recommendations.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- DISEASE -->
+      <div class="col-lg-3 col-md-6 mb-4">
+        <a href="{{ url_for('disease_prediction') }}" class="card-link">
+          <div class="service-card">
+            <img src="{{ url_for('static', filename='images/s4.jpg') }}" />
+            <div class="card-content">
+              <h4>🌿 Disease Detection</h4>
+              <p>Detect crop diseases using AI.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- WEATHER -->
+      <div class="col-lg-3 col-md-6 mb-4">
+        <a href="{{ url_for('weather_page') }}" class="card-link">
+          <div class="service-card">
+            <img src="{{ url_for('static', filename='images/s1.jpg') }}" />
+            <div class="card-content">
+              <h4>🌦 Weather Forecast</h4>
+              <p>
+                Get real-time weather & future forecast for better planning.
+              </p>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CSS ================= -->
+<style>
+  /* HERO */
+  .hero {
+    padding: 90px 0 50px;
+    background: #ffffff;
+  }
+
+  .main-title {
+    font-size: 72px;
+    font-weight: 800;
+    color: #16a34a;
+  }
+
+  .subtitle {
+    font-size: 22px;
+    color: #1f2937;
+    margin-top: 10px;
+  }
+
+  /* FEATURES */
+  .features {
+    margin-top: 30px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .features p {
+    font-size: 18px;
+    color: #111827;
+    margin: 15px 0;
+    line-height: 1.7;
+    text-align: left;
+    background: #f1f5f9;
+    padding: 12px 18px;
+    border-radius: 10px;
+  }
+
+  .features b {
+    color: #16a34a;
+  }
+
+  /* SERVICES */
+  .services {
+    padding: 60px 0;
+    background: #f8fafc;
+  }
+
+  .service-card {
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    height: 100%;
+    transition: 0.3s;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    cursor: pointer; /* 🔥 pointer */
+  }
+
+  .service-card:hover {
+    transform: translateY(-10px);
+  }
+
+  /* IMAGE */
+  .service-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  /* TEXT */
+  .card-content {
+    padding: 22px;
+    text-align: center;
+  }
+
+  .card-content h4 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #16a34a;
+  }
+
+  .card-content p {
+    font-size: 16px;
+    color: #1f2937;
+  }
+
+  /* HEADINGS */
+  h3 {
+    font-weight: 700;
+    color: #111827;
+  }
+
+  /* REMOVE LINK STYLE */
+  .card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .card-link:hover {
+    text-decoration: none;
+  }
+</style>
+
+{% endblock %}
